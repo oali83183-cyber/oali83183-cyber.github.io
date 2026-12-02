@@ -120,12 +120,8 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,Tahoma
   <div class="date" id="dateSub"></div>
 </div>
 <div class="tabs" aria-label="أقسام البرنامج">
-  <button class="tab active" id="tabTrain" onclick="showTab('train')">🏋️ التمارين</button>
+  <button class="tab active" id="tabTrain" onclick="showTab('train')">🏐 The Complete Pivot — التمارين</button>
   <button class="tab" id="tabFood" onclick="showTab('food')">🍽️ التغذية</button>
-  <button class="tab" id="tabPrecamp" onclick="showTab('precamp')">🏕️ Pre-Camp</button>
-  <button class="tab" id="tabReport" onclick="showTab('report')">📊 التقرير</button>
-  <button class="tab" id="tabSchedule" onclick="showTab('schedule')">🏐 المباريات</button>
-  <button class="tab" id="tabLibrary" onclick="showTab('library')">📚 التعلم</button>
 </div>
 <div id="trainDayNav" class="train-day-nav"></div>
 <div id="trainBox"></div>
@@ -144,47 +140,41 @@ function todayKey(){var d=new Date();return d.getFullYear()+"-"+String(d.getMont
 function fmtDate(d){return d.getDate()+" "+AR_MONTHS[d.getMonth()]+" "+d.getFullYear();}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 
-var KEY="ali_best_v1";
+var KEY="ali_pivot_complete_v4";
 function loadDB(){var def={am:{},fixed:{},weekly:{},settings:{u18:true,u20:true,startDate:"2026-11-30"},library:{films:[]}};try{var r=localStorage.getItem(KEY);if(!r)return def;var p=JSON.parse(r);if(!p||typeof p!=="object")return def;for(var k in def)if(!p[k])p[k]=def[k];return p;}catch(e){return def;}}
 var DB=loadDB();
+if(!DB.reception)DB.reception={};
 function saveDB(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
 
 /* ===== SCHED ===== */
 var SCHED=[
-{day:"الأحد",title:"Lower Power & Explosive — قوة الرجلين والانفجار",cal:"اليوم 1 · القوة والانفجار والتصويب",am:[
-  {cat:"🔥 الإحماء والتفعيل",ex:[["Lateral Band Walks","2×10 لكل جهة","30 ث"],["Single Leg Balance (Eyes Closed)","2×20 ثانية لكل رجل","30 ث"],["Dynamic Warm-up","5 دقائق","—"]]},
-  {cat:"⚡ القوة والانفجار",ex:[["Jump on Fit-Box","3×3","90 ث"],["Depth Jump to Hurdle Hop","3×3","90 ث"],["Full Squat","5×4","2–3 د"],["Dumbbell Walking Lunges","3×8 لكل رجل","90 ث"],["Lever Lying Leg Curl","3×12","60 ث"],["Eccentric Calf Raise","3×8 نزول 4 ثوانٍ","60 ث"],["KAS Glute Bridge","2×10","60 ث"],["Cable Pallof Press","3×12","60 ث"],["Lever Seated Hip Adduction","3×15","45 ث"],["Power Sled Push","3×20م","120 ث"]]},
-  {cat:"🎯 التصويب — Back Left",ex:[["Shadow Throw — Without Ball","2×5","—"],["Standing Throw 50–60%","2×5","—"]]},
-  {cat:"♻️ بعد التمرين",ex:[["Zone 2 Cardio","20–25 دقيقة","—"],["Foam Roller Recovery","10 دقائق","—"]]}
+{day:"الأحد",title:"Lower Body Strength + Core — قوة الجزء السفلي والجذع",cal:"The Complete Pivot · اليوم الأول",note:"ركّز على جودة الحركة والتحكم. لا تستخدم أوزاناً قصوى، واطلب إشراف المدرب على تمارين القوة.",am:[
+  {cat:"🏋️ القوة الأساسية",ex:[["Front Squat","3×6","—"],["Romanian Deadlift","3×8","—"],["Bulgarian Split Squat","3×8 لكل رجل","—"],["Hip Thrust","3×8","—"]]},
+  {cat:"🧱 الجذع والثبات",ex:[["Copenhagen Plank","2×15–20 ثانية لكل جهة","—"],["Pallof Press","3×10 لكل جهة","—"],["Dead Bug","3×10","—"]]}
 ]},
-{day:"الاثنين",title:"Agility · Speed · Reactive · Repeated Effort",cal:"اليوم 2 · السرعة والرشاقة وتكرار الجهد",am:[
-  {cat:"🔥 الإحماء",ex:[["Monster Walk","2×10 أمام + خلف","30 ث"],["A-March + Ankle Rotation","2×10 متر","30 ث"]]},
-  {cat:"⚡ السرعة والرشاقة",ex:[["Sprint 20m","6×20م","60–90 ث"],["Pro Agility 5-10-5","4 محاولات","60 ث"],["Deceleration Stop Drill","4×3","45–60 ث"],["Lateral Shuffle Squat Tap","3×10 لكل جهة","60 ث"],["ZigZag Hops","3×6","60 ث"],["Broad Jump to Vertical","3×4","90 ث"]]},
-  {cat:"👀 Reactive Agility",ex:[["Tennis Ball Wall Reaction","3×20 ثانية","30 ث"],["Visual Cue Lateral Shuffle","3×6 إشارات","30 ث"]]},
-  {cat:"🔁 Repeated Effort",ex:[["Repeated Sprint 10m + Stop + 10m","6 مجموعات","45 ث"],["Hollow Rock","3×12","45 ث"]]}
+{day:"الاثنين",title:"Ball Reception + Pivot Skills — الاستلام ومهارات الدائرة",cal:"The Complete Pivot · حصة الاستلام الأساسية",note:"الهدف: استقبال الكرة وأنت جاهز. الثبات النشط مطلوب عندما يكون موقعك ممتازاً؛ تحرّك خطوة قصيرة فقط عندما تتطلب التمريرة ذلك.",am:[
+  {cat:"الجزء الأول: أساسيات الاستلام",ex:[["Wall Passing","3×20","—"],["Low Reception","3×12","—"],["High Reception","3×10","—"]]},
+  {cat:"الجزء الثالث: ما بعد الاستلام",ex:[["Catch + Pivot Turn","3×8","—"],["Quick Release Throw","3×8","—"],["Tennis Reaction Catch","3×30 ثانية","—"]]}
 ]},
-{day:"الثلاثاء",title:"Active Recovery — التعافي النشط",cal:"اليوم 3 · استشفاء وحركة ووقاية",note:"يوم استشفاء وليس لتعويض التمارين الفائتة. أوقف أي حركة تسبب ألمًا.",am:[
-  {cat:"⛔ يوم خفيف فقط",ex:[["Zone 2 Cardio","20–35 دقيقة","—"],["Foam Roller Recovery","15 دقيقة","—"],["Mobility & Stretching","15 دقيقة","—"],["Shadow Throw — Without Ball","2×5 اختياري جداً","—"],["Band External Rotation","2×15 لكل كتف","30 ث"],["Ankle Rocks + 90/90 Hip","2×10 لكل جهة","—"]]}
+{day:"الثلاثاء",title:"Speed + Plyometrics — السرعة والقوة الانفجارية",cal:"The Complete Pivot · اليوم الثالث",note:"حافظ على جودة كل انطلاقة وقفزة. أوقف المجموعة إذا تدهورت تقنية الهبوط أو السرعة.",am:[
+  {cat:"⚡ السرعة القصيرة",ex:[["Sprint 10m","4 مرات","—"],["Sprint 20m","3 مرات","—"]]},
+  {cat:"🚀 القفز والقوة الانفجارية",ex:[["Box Jump","3×3","—"],["Broad Jump","3×3","—"],["Lateral Bounds","2×4 لكل جهة","—"]]},
+  {cat:"🏐 القوة الدورانية والتحكم بالهبوط",ex:[["Rotational Throw","3×5 لكل جهة","—"],["Scoop Toss","3×5","—"],["Landing Control","2×4","—"]]}
 ]},
-{day:"الأربعاء",title:"Upper Athletic Power — قوة الجزء العلوي",cal:"اليوم 4 · القوة والقدرة والتصويب",am:[
-  {cat:"🔥 الإحماء وتفعيل الكتف",ex:[["Band Pull-Aparts","2×15","30 ث"],["Band Face Pull","2×12 مطاط خفيف","30 ث"]]},
-  {cat:"🏋️ القوة الأساسية",ex:[["Medicine Ball Chest Throw","4×5","90 ث"],["Plyo Push-Up","3×5","90 ث"],["Dumbbell Incline Bench Press","4×8","90 ث"],["Lat Pulldown","4×8","90 ث"],["One Arm Seated Row","4×8 لكل ذراع","90 ث"],["Shoulder Press","2×8","60 ث"],["Cable Face Pull","4×15","45 ث"],["Farmer's Carry","3×30م","60 ث"],["Dead Hang","3×20–30 ثانية","60 ث"],["Captains Chair Leg Raise","3×12","45 ث"]]},
-  {cat:"🎯 التصويب",ex:[["Standing Throw 60–70%","3×6","—"],["Target Throw","3×6","—"],["Step-in Throw 70–75%","3×6","—"],["Pivot Move & Shoot","3×5","—"]]},
-  {cat:"♻️ بعد التمرين",ex:[["Zone 2 Cardio","20–30 دقيقة","—"]]}
+{day:"الأربعاء",title:"Upper Body + Contact Strength — قوة الجزء العلوي والاحتكاك",cal:"The Complete Pivot · اليوم الرابع",note:"نفّذ التمارين بتحكم، مع ترك تكرارات احتياطية وعدم الوصول للفشل العضلي.",am:[
+  {cat:"💪 القوة الأساسية",ex:[["Machine Chest Press","3×8","—"],["Chest Supported Row","3×8","—"],["Lat Pulldown","3×8","—"],["Half-Kneeling Landmine Press","3×8 لكل جهة","—"]]},
+  {cat:"🤝 الاحتكاك والقبضة وصحة الكتف",ex:[["Farmer's Carry","3×20 متر","—"],["Face Pull","2×15","—"],["Wrist / Grip Hold","3×20 ثانية","—"],["Medicine Ball Chest Pass","3×5","—"]]}
 ]},
-{day:"الخميس",title:"Legs · Agility · Conditioning",cal:"اليوم 5 · قوة الرجلين والهبوط الآمن",am:[
-  {cat:"🔥 الإحماء",ex:[["Dynamic Warm-up","5 دقائق","—"],["Glute Bridge with Band","2×10","30 ث"]]},
-  {cat:"⚡ القفز والرشاقة",ex:[["Jump Box Over","3×4","90 ث"],["Lateral Cone Hop","4 مجموعات","60 ث"],["Skater Hops","3×6 لكل جهة","60 ث"]]},
-  {cat:"🏋️ القوة والوقاية",ex:[["Full Squat","3×6 @70-75%","2 د"],["Romanian Deadlift","3×8","90 ث"],["Walking Lunges","3×8 لكل رجل","90 ث"],["Nordic Hamstring Curl","3×3–5","90 ث"],["Leg Curl","3×12","60 ث"],["Standing Calf Raise","4×15","45 ث"],["Side Plank","3×35–45 ث لكل جهة","45 ث"]]},
-  {cat:"🧊 التبريد والوقاية",ex:[["Glute Bridge with Band","2×12","—"],["Band Hip Abduction","2×15","—"],["Static Stretching","12 دقيقة","—"]]}
+{day:"الخميس",title:"Conditioning + Agility + Stability — التحمل والرشاقة والثبات",cal:"The Complete Pivot · اليوم الخامس",note:"الهدف جودة الحركة والثبات، وليس الوصول إلى الإنهاك. عدّل الجهد إذا كان تدريب النادي مرهقاً.",am:[
+  {cat:"⚡ الرشاقة والتحمل",ex:[["5-10-5 Agility","3 محاولات","—"],["Shuttle Run","2×5 جولات × 15 ثانية","—"]]},
+  {cat:"🦵 الثبات والوقاية",ex:[["Band Lateral Walk","2×12 خطوة","—"],["Single-Leg Balance","2×30 ثانية","—"],["Controlled Step-down","2×8 لكل رجل","—"],["Single-leg Calf Raise","2×12","—"],["Tibialis Raise","2×15","—"],["Side Plank","2×30 ثانية","—"]]}
 ]},
-{day:"الجمعة",title:"Full Rest — راحة كاملة",cal:"اليوم 6 · راحة وتعافٍ",note:"لا قوة أو سرعة أو قفز. لا تعوّض أي حصة فاتتك.",am:[
-  {cat:"😴 الراحة أساسية",ex:[["Sleep 8–9 Hours","كل ليلة","—"],["Easy Walk (Optional)","15–20 دقيقة","—"],["Foam Roller Recovery","10 دقائق اختياري","—"]]}
-]},
-{day:"السبت",title:"Pivot Skills + Shooting + Zone 2",cal:"اليوم 7 · مهارات الدائرة وBack Left",note:"إذا كان تدريب النادي شديدًا خفف الجلسة واكتفِ بالمهارات الفنية.",am:[
-  {cat:"🏐 مهارات Pivot",ex:[["Solo Pivot Footwork Around Cone","3×15 ثانية","30–40 ث"],["Wall Lateral Step + Catch","3×8 لكل جهة","45 ث"],["Catch → Protect → Pivot Turn","3×6","45–60 ث"],["Reception Under Fatigue","4×6 من الأسبوع 9+","60 ث"]]},
-  {cat:"🎯 التصويب — Back Left",ex:[["Shadow Throw — Without Ball","3×8 الأسابيع 1–4","—"],["Target Throw","4×8 الأسابيع 5–8","—"],["Shoot under Fatigue","5×4 الأسابيع 9–16","—"]]},
-  {cat:"♻️ اللياقة والتبريد",ex:[["Zone 2 Cardio","25–35 دقيقة","—"]]}
+{day:"الجمعة",title:"Full Rest — راحة كاملة",cal:"The Complete Pivot · استشفاء",note:"راحة كاملة من التدريب البدني. لا تعوّض أي حصة فائتة ولا تضف تمارين قوة أو سرعة أو قفز.",am:[]},
+{day:"السبت",title:"Pivot Movement + Rotational Strength — حركة الدائرة والقوة الدورانية",cal:"The Complete Pivot · حصة مهارات الدائرة الثانية",note:"إذا كانت هناك مباراة أو كان تدريب النادي شديداً، تُلغى الحصة الفردية ولا تضاعف الحمل.",am:[
+  {cat:"🏐 حركة الدائرة",ex:[["Pivot Footwork","4×30 ثانية","—"],["Lateral Movement Around Cones","3×20 ثانية","—"]]},
+  {cat:"💥 القوة الدورانية",ex:[["Medicine Ball Rotational Throw","3×5 لكل جهة","—"],["Resistance Band Anti-Rotation","3×10 لكل جهة","—"]]},
+  {cat:"🎯 الاستلام والإنهاء",ex:[["Wall Catch + Turn","3×8","—"],["Target Throwing","3×8","—"]]},
+  {cat:"♻️ الاستشفاء والحركة",ex:[["Easy Cycle / Jog","10–15 دقيقة","—"],["Mobility","10 دقائق","—"]]}
 ]}
 ];
 
@@ -217,27 +207,62 @@ function showTab(t){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
+function receptionPhaseForDate(dt){
+  var start=new Date(2026,11,6,12);
+  var current=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate(),12);
+  var n=Math.floor((current-start)/(7*24*60*60*1000))+1;
+  if(n<1)n=1;if(n>4)n=4;
+  var phases=[
+    {week:1,label:"الأسبوع 1 · ثابت نشط",drill:"استلام من وضع ثابت نشط",short:"ثابت نشط",detail:"ابقَ في وضع رياضي نشط: ركبتان مثنيتان قليلاً، الوزن على مقدمة القدمين، واليدان جاهزتان. لا تتحرك بلا داعٍ إذا كان موقعك ممتازاً."},
+    {week:2,label:"الأسبوع 2 · خطوة قصيرة",drill:"استلام مع خطوة قصيرة عند خروج الكرة",short:"خطوة قصيرة",detail:"ابدأ خطوة قصيرة عند خروج الكرة من يد الممرر، لا قبل التمريرة ولا بعد وصول الكرة."},
+    {week:3,label:"الأسبوع 3 · قرار غير معروف",drill:"استلام بقرار غير معروف مسبقاً (ثبات أو حركة)",short:"قرار غير معروف",detail:"الممرر يحدد عشوائياً: تستقبل من الثبات النشط أو بخطوة قصيرة. لا تعرف القرار مسبقاً."},
+    {week:4,label:"الأسبوع 4 · مدافع وضغط تدريجي",drill:"استلام مع مدافع وضغط تدريجي",short:"ضغط مدافع",detail:"ابدأ بضغط خفيف من المدافع، ثم ارفعه تدريجياً مع المحافظة على التوازن وموقعك."}
+  ];
+  return phases[n-1];
+}
+
 function renderTrain(){
   var now=new Date(),di=selectedTrainingDay,s=SCHED[di],box=document.getElementById("trainBox"),nav=document.getElementById("trainDayNav");
   if(!box||!nav||!s)return;
   nav.innerHTML="";
   SCHED.forEach(function(d,i){
     var b=document.createElement("button");b.type="button";b.className="train-day-btn"+(i===di?" active":"");
-    b.textContent=d.day+(i===now.getDay()?" ·اليوم":"");
+    b.textContent=d.day+(i===now.getDay()?" · اليوم":"");
     b.onclick=function(){selectedTrainingDay=i;renderTrain();};
     nav.appendChild(b);
   });
   var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay()+di);
   var key=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
+  var phase=receptionPhaseForDate(dt);
   document.getElementById("dayTitle").textContent=s.day+" — "+s.title;
   document.getElementById("dateSub").textContent=fmtDate(dt)+" · "+s.cal;
   box.innerHTML="";
   if(s.note){var nd=document.createElement("div");nd.className="note";nd.textContent=s.note;box.appendChild(nd);}
-  var total=0;(s.am||[]).forEach(function(g){total+=g.ex.length;});
+
+  var groups=(s.am||[]).slice();
+  if(di===1){
+    groups.splice(1,0,{cat:"الجزء الثاني: المرحلة الأسبوعية — "+phase.label,ex:[[phase.drill,"3×10","—"]]});
+  }
+  if(di===6){
+    groups=groups.map(function(g){
+      return {cat:g.cat,ex:g.ex.map(function(item){
+        if(item[0]==="Wall Catch + Turn")return ["Wall Catch + Turn — "+phase.short,item[1],item[2]];
+        return item;
+      })};
+    });
+  }
+
+  if(di===1||di===6){
+    var phaseCard=document.createElement("div");phaseCard.className="card";
+    phaseCard.innerHTML="<h2>🎯 تركيز الاستلام · "+phase.label+"</h2><div class='soft-note'>"+phase.detail+"</div><div class='cue'>أستلم وأنا جاهز — لا أنتظر الكرة بشكل سلبي</div>";
+    box.appendChild(phaseCard);
+  }
+
+  var total=0;groups.forEach(function(g){total+=g.ex.length;});
   var arr=(DB.am[key]||[]).slice(0,total),idx=0;
   var card=document.createElement("div");card.className="card";
-  card.innerHTML="<h2>🏐 "+esc(s.day)+" — "+esc(s.title)+"</h2><div class='muted'>اضغط على اسم التمرين لقراءة الشرح · زر YouTube للمشاهدة</div>";
-  (s.am||[]).forEach(function(grp){
+  card.innerHTML="<h2>🏐 "+esc(s.day)+" — "+esc(s.title)+"</h2><div class='muted'>ضع علامة عند إكمال التمرين · اضغط على اسم التمرين لقراءة الشرح · YouTube للمشاهدة</div>";
+  groups.forEach(function(grp){
     var gh=document.createElement("div");gh.className="section-title";gh.textContent=grp.cat;card.appendChild(gh);
     grp.ex.forEach(function(item){
       var n=idx++,nm=item[0],st=[item[1],item[2]].filter(function(v){return v&&v!=="—";}).join(" · ");
@@ -250,7 +275,7 @@ function renderTrain(){
       var stEl=document.createElement("span");stEl.className="st";stEl.textContent=st;
       row.appendChild(cb);row.appendChild(nameBtn);row.appendChild(stEl);wrap.appendChild(row);
       var info=document.createElement("div");info.className="exinfo";
-      info.innerHTML="<b>📌 طريقة الأداء:</b> "+esc(EXPLAIN[nm]||"نفّذ الحركة بتحكم وتنفس طبيعي. توقف عند الألم.")+"<br><b>⚠️ تنبيه:</b> RIR 2–3 دائمًا — لا تصل للفشل العضلي.";
+      info.innerHTML="<b>📌 طريقة الأداء:</b> "+esc(EXPLAIN[nm]||"نفّذ الحركة بتحكم وتنفس طبيعي. توقف عند الألم.")+"<br><b>⚠️ تنبيه:</b> لا تصل للفشل العضلي، وعدّل الحمل حسب توجيه المدرب.";
       var helpBtn=document.createElement("button");helpBtn.type="button";helpBtn.className="exhelp-btn";helpBtn.textContent="📖 اضغط لقراءة شرح التمرين";
       function toggle(){var open=info.style.display!=="block";info.style.display=open?"block":"none";helpBtn.textContent=open?"✖ إخفاء الشرح":"📖 اضغط لقراءة شرح التمرين";}
       helpBtn.onclick=toggle;nameBtn.onclick=toggle;
@@ -262,6 +287,34 @@ function renderTrain(){
   var lbl=document.createElement("div");lbl.className="plabel";card.appendChild(lbl);
   box.appendChild(card);
   function upd(){var done=arr.filter(Boolean).length;fill.style.width=(total?done/total*100:0)+"%";lbl.textContent="أنجزت "+done+" من "+total+" تمرينًا";}upd();
+
+  if(di===1||di===6){
+    if(!DB.reception)DB.reception={};
+    var rec=DB.reception[key]||{};
+    var track=document.createElement("div");track.className="card";
+    track.innerHTML="<h2>📊 سجل تقييم الاستلام · من 10</h2><div class='muted'>سجّل نتائج الحصة، وقيّم كل معيار بشكل منفصل. استخدم الفيديو إن أمكن.</div><div class='weekly-grid'>"+
+      "<div class='tf'><label>استلام نظيف /10</label><input id='recClean' type='number' min='0' max='10' step='1' placeholder='0–10'></div>"+
+      "<div class='tf'><label>استجابة مبكرة /10</label><input id='recReady' type='number' min='0' max='10' step='1' placeholder='0–10'></div>"+
+      "<div class='tf weekly-wide'><label>حافظت على موقعك أمام المدافع /10 (أو N/A دون مدافع)</label><input id='recPosition' type='text' placeholder='مثلاً 7 أو N/A'></div>"+
+      "<div class='tf weekly-wide'><label>ملاحظات الحصة</label><textarea id='recNotes' placeholder='ما الخطأ الأكثر تكراراً؟'></textarea></div>"+
+      "</div><button class='bigbtn green' id='saveReception'>💾 حفظ نتائج الاستلام</button><div id='recStatus' class='weekly-status'></div>";
+    box.appendChild(track);
+    document.getElementById("recClean").value=rec.clean==null?"":rec.clean;
+    document.getElementById("recReady").value=rec.ready==null?"":rec.ready;
+    document.getElementById("recPosition").value=rec.position||"";
+    document.getElementById("recNotes").value=rec.notes||"";
+    document.getElementById("saveReception").onclick=function(){
+      var clean=document.getElementById("recClean").value;
+      var ready=document.getElementById("recReady").value;
+      var position=document.getElementById("recPosition").value.trim();
+      if((clean!==""&&(Number(clean)<0||Number(clean)>10))||(ready!==""&&(Number(ready)<0||Number(ready)>10))){
+        document.getElementById("recStatus").textContent="أدخل نتيجة من 0 إلى 10.";
+        return;
+      }
+      DB.reception[key]={clean:clean,ready:ready,position:position,notes:document.getElementById("recNotes").value,savedAt:new Date().toISOString()};
+      saveDB();document.getElementById("recStatus").textContent="✅ تم حفظ نتائج الاستلام لهذه الحصة.";
+    };
+  }
 }
 
 function renderFood(){
@@ -462,8 +515,8 @@ renderLibrary();
 </script>
 
 <footer style="max-width:680px;margin:14px auto 24px;padding:12px 10px 18px;text-align:center;color:#9ca3af;font:12px/1.8 system-ui,sans-serif;border-top:1px solid #303038;">
-  <div style="font-weight:800;color:#facc15">نسخة الموقع: v3.1.0</div>
-  <div>BUILD 2026.11.27 · نسخة شاملة · 6 تبويبات · تمارين + تغذية + Pre-Camp + تقرير + مباريات + مكتبة</div>
+  <div style="font-weight:800;color:#facc15">نسخة الموقع: v4.0.0</div>
+  <div>BUILD 2026.12.02 · The Complete Pivot · خطة 4 أسابيع + تسجيل الاستلام · التمارين والتغذية</div>
 </footer>
 </body>
 </html>
