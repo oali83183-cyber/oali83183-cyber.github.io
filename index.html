@@ -157,6 +157,7 @@ var SCHED=[
   {cat:"الجزء الثالث: ما بعد الاستلام",ex:[["Catch + Pivot Turn","3×8","—"],["Quick Release Throw","3×8","—"],["Tennis Reaction Catch","3×30 ثانية","—"]]}
 ]},
 {day:"الثلاثاء",title:"Speed + Plyometrics — السرعة والقوة الانفجارية",cal:"The Complete Pivot · اليوم الثالث",note:"حافظ على جودة كل انطلاقة وقفزة. أوقف المجموعة إذا تدهورت تقنية الهبوط أو السرعة.",am:[
+  {cat:"🛡️ تفعيل وحماية الكاحل — 5 إلى 8 دقائق",ex:[["Ankle Circles + Ankle Rocks","30 ثانية لكل جهة + 2×10","—"],["Light Calf Raise","1×12","—"],["Band Lateral Walk","1×10 لكل جهة","—"],["Single-Leg Balance","2×15–20 ثانية لكل رجل","—"],["Very Light Ankle Hops — pain-free only","2×10","—"]]},
   {cat:"⚡ السرعة القصيرة",ex:[["Sprint 10m","4 مرات","—"],["Sprint 20m","3 مرات","—"]]},
   {cat:"🚀 القفز والقوة الانفجارية",ex:[["Box Jump","3×3","—"],["Broad Jump","3×3","—"],["Lateral Bounds","2×4 لكل جهة","—"]]},
   {cat:"🏐 القوة الدورانية والتحكم بالهبوط",ex:[["Rotational Throw","3×5 لكل جهة","—"],["Scoop Toss","3×5","—"],["Landing Control","2×4","—"]]}
@@ -185,6 +186,12 @@ Object.assign(VID,VID_DEFAULTS);
 
 /* EXPLAIN */
 var EXPLAIN={"Dynamic Warm-up":"ابدأ بمشي أو هرولة سهلة ثم حرّك الذراعين والكتفين والوركين والكاحلين وأضف خطوات جانبية. ارفع سرعة الحركة تدريجيًا ولا تبدأ بسبرنت أو قفز قوي. الهدف رفع حرارة الجسم وتجهيز المفاصل.","Lateral Band Walks":"ضع رباطًا فوق الركبتين واثنِ الوركين قليلًا. خذ خطوات جانبية قصيرة مع بقاء الشد في الرباط والركبتين باتجاه أصابع القدمين.","Single Leg Balance (Eyes Closed)":"قف قرب حائط وارفع قدمًا مع ثني بسيط للركبة. ابدأ والعينان مفتوحتان ولا تغلقهما إلا إذا كنت ثابتًا. لاستشعار موضع الجسم — Proprioception.","Jump on Fit-Box":"استخدم صندوقًا ثابتًا ومنخفضًا. اقفز بكلتا القدمين واهبط بهدوء مع ثني الوركين والركبتين. ثبّت وضعك قبل النزول.","Depth Jump to Hurdle Hop":"تمرين متقدم وتحت إشراف مدرب فقط. انزل من منصة منخفضة وامتص الهبوط بثني الوركين والركبتين ثم اقفز فوق حاجز منخفض.","Full Squat":"قف بعرض الكتفين وانزل مع بقاء الكعبين على الأرض والجذع مستقيم. RIR 2–3 دائمًا — لا تصل للفشل.","Dumbbell Walking Lunges":"خذ خطوة أمامية وانزل مع محاذاة الركبة للقدم ثم ادفع الأرض وانتقل للخطوة التالية. ظهر مستقيم دون ميل.","Lever Lying Leg Curl":"استلقِ على الجهاز وثنِ الركبتين لسحب الوسادة دون رفع الحوض ثم أعدهما ببطء.","Eccentric Calf Raise":"ارفع الكعبين برجلين ثم انزل على رجل واحدة ببطء خلال أربع ثوانٍ. يقوي الكاحل ويحمي من الإصابة.","KAS Glute Bridge":"استلقِ مع ثني الركبتين والقدمين قرب الوركين. ارفع الحوض بشد الأرداف مع ثبات أسفل الظهر.","Cable Pallof Press":"قف جانبيًا للكابل وادفع اليدين للأمام دون أن يدور الجذع. لثبات الجذع وحماية الظهر.","Lever Seated Hip Adduction":"اجلس على الجهاز وقرّب الفخذين باتجاه بعضهما ببطء ثم أعدهما. يحمي الأربطة ويقوي داخل الفخذ.","Power Sled Push":"أمسك مقابض الزلاجة ومل للأمام بظهر محايد. ادفع بخطوات قصيرة وقوية.","Shadow Throw — Without Ball":"قف بوضعية التصويب. ابدأ من الحوض والجذع ثم الكتف والمرفق وأنهِ بحركة الرسغ. الهدف تعلم الميكانيكية وليس السرعة.","Standing Throw 50–60%":"قف باتجاه هدف آمن وصوّب بقوة 50–60%. الهدف الإحساس بالكرة والإيقاع. لا تضغط نحو القوة القصوى.","Zone 2 Cardio":"دراجة أو مشي سريع. تستطيع التحدث بجملة كاملة دون لهاث. نبض تقريبي 125–145.","Foam Roller Recovery":"مرر الرول بضغط مريح على الفخذين والسمانة والألوية وأعلى الظهر. 30–45 ثانية لكل منطقة. لا تتدحرج فوق المفاصل.","Monster Walk":"ضع رباطًا حول الفخذين أو الكاحلين واثنِ الوركين قليلًا. خطوات أمامية وخلفية وجانبية مع استمرار شد الرباط.","Sprint 20m":"ابدأ بميل خفيف للجذع وادفع الأرض للخلف في أولى الخطوات. راحة كاملة بين كل محاولة للحفاظ على الجودة.","Pro Agility 5-10-5":"ثلاثة أقماع. انطلق من الأوسط 5م ثم 10م للجهة الأخرى ثم 5م للوسط. اخفض مركز الجسم قبل تغيير الاتجاه.","Deceleration Stop Drill":"انطلق 5م بسرعة 70–80% ثم خفف الخطوات وتوقف في 2–3 خطوات متوازنة. لا تغرس القدم أو تلتف على ركبة ثابتة.","Lateral Shuffle Squat Tap":"تحرك جانبيًا بخطوات قصيرة. عند العلامة انزل نصف سكوات والمس الأرض ثم ارجع مع ثبات الجذع.","ZigZag Hops":"اقفز بخفة بين علامات متعرجة مع هبوط ناعم ومتزن. ابدأ بمسافات صغيرة.","Broad Jump to Vertical":"اقفز للأمام واهبط بهدوء ثم نفّذ قفزة عمودية منخفضة. اثبت عند الهبوط قبل التكرار.","Tennis Ball Wall Reaction":"ارمِ كرة التنس على الحائط بزاوية غير متوقعة والتقط ارتدادها. غيّر الارتفاع والاتجاه. يطور رد الفعل.","Visual Cue Lateral Shuffle":"قف بوضعية رياضية واستجب لإشارة بصرية بتحرك جانبي فوري. ثم توقف متوازنًا.","Repeated Sprint 10m + Stop + 10m":"انطلق 10م توقف 5 ثوانٍ ثم انطلق 10م. يحاكي شدة لعب الدائرة وBack Left.","Hollow Rock":"استلقِ وشد البطن مع إبقاء أسفل الظهر على الأرض. ارفع الذراعين والساقين ونفّذ تأرجحًا صغيرًا.","Mobility & Stretching":"حركات لطيفة للكاحل والورك والكتف وأعلى الظهر. تحرك ضمن مدى مريح دون ارتداد أو ألم.","Band External Rotation":"ثبّت الرباط عند مستوى المرفق. المرفق 90 درجة بجانب الجسم. لف الساعد للخارج بمدى مريح. يحمي الكتف من الإصابة.","Ankle Rocks + 90/90 Hip":"ادفع الركبة للأمام فوق أصابع القدم مع بقاء الكعب على الأرض. ثم اجلس 90/90 وبدّل اتجاه الوركين ببطء.","Band Pull-Aparts":"أمسك رباطًا أمام الصدر واسحب اليدين للخارج مع ضم لوحي الكتف دون رفعهما. لتفعيل الكتف الخلفي.","Band Face Pull":"ثبّت الرباط عند مستوى الوجه واسحبه باتجاه الوجه مع فتح اليدين والمرفقين للخلف. مقاومة خفيفة جداً.","Medicine Ball Chest Throw":"أمسك كرة طبية خفيفة أمام الصدر وادفعها للأمام بسرعة من الصدر. استخدم جدارًا آمنًا.","Plyo Push-Up":"انزل بتحكم ثم ادفع الأرض بقوة. اهبط بهدوء. ابدأ بضغط عادي إذا لم تستطع الهبوط بثبات.","Dumbbell Incline Bench Press":"زاوية مائلة. ادفع الدمبلين للأعلى دون قفل المرفقين ثم أنزلهما ببطء.","Lat Pulldown":"اجلس وثبّت الفخذين واسحب البار نحو أعلى الصدر مع توجيه المرفقين للأسفل. لا تسحبه خلف الرقبة.","One Arm Seated Row":"اسحب مقبض الكابل بيد واحدة نحو جانب الجذع. أعد الذراع ببطء دون لف الجذع.","Shoulder Press":"ادفع الدمبلين للأعلى ضمن مدى مريح. لا تقوس أسفل الظهر.","Cable Face Pull":"ثبّت الحبل عند مستوى الوجه واسحبه باتجاه الوجه مع فتح اليدين والمرفقين للخلف. لصحة الكتف.","Farmer's Carry":"أمسك وزنًا مناسبًا وامشِ 30م بخطوات ثابتة. ظهر مستقيم ورسغان محايدان. يقوي القبضة والجذع.","Dead Hang":"أمسك عارضة ثابتة ودع الجسم يتدلى. تنفس بانتظام. يقوي القبضة ويفتح الكتف.","Captains Chair Leg Raise":"ارفع الركبتين نحو الصدر مع شد البطن دون تأرجح ثم أنزلهما ببطء.","Standing Throw 60–70%":"ابدأ من الحوض والجذع ثم الكتف والرسغ. صوّب نحو هدف محدد بقوة 60–70%. الدقة قبل القوة.","Target Throw":"حدد هدفًا في المرمى ووجّه التصويب نحوه. سجّل عدد الإصابات. زد القوة تدريجيًا.","Step-in Throw 70–75%":"خطوة اقتراب قصيرة بالقدم المعاكسة ثم دوران الورك والجذع وتسريع الذراع بقوة 70–75%.","Pivot Move & Shoot":"تحرك حول مخروط وافتح زاوية استلام. استلم الكرة وثبّتها ثم نفذ دورانًا وصوّب نحو هدف.","Glute Bridge with Band":"استلقِ مع رباط فوق الركبتين. ارفع الحوض بشد الأرداف وفتح الركبتين قليلًا. لتفعيل الأرداف.","Jump Box Over":"استخدم صندوقًا منخفضًا ثابتًا. اقفز فوقه واهبط بثني الوركين والركبتين في مساحة آمنة.","Lateral Cone Hop":"اقفز جانبيًا فوق مخروط صغير. اهبط بهدوء وثبّت الجسم قبل التكرار.","Skater Hops":"اقفز جانبيًا من رجل إلى أخرى. اهبط مع ثني الورك والركبة. اثبت قبل القفزة التالية.","Romanian Deadlift":"ادفع الوركين للخلف مع ثني بسيط للركبتين وانزل الأوزان قرب الساقين مع ظهر محايد.","Walking Lunges":"خطوة أمامية وانزل مع محاذاة الركبة للقدم ثم انتقل للخطوة التالية.","Nordic Hamstring Curl":"ثبّت الكاحلين تحت دعامة وانحنِ للأمام ببطء بمقاومة خلف الفخذ. ابدأ بثلاث تكرارات فقط. الأهم لحماية الركبة.","Leg Curl":"استلقِ واثنِ الركبتين لسحب الوسادة. أعدها ببطء مع بقاء الحوض ثابتًا.","Standing Calf Raise":"ارفع الكعبين لأعلى مدى مريح واثبت ثم انزل ببطء.","Side Plank":"ضع المرفق تحت الكتف وارفع الحوض حتى يصبح الجسم بخط مستقيم. تنفس بهدوء.","Band Hip Abduction":"ضع رباطًا حول الفخذين وحرّك الرجل للخارج ببطء دون ميل الحوض. لثبات الركبة.","Static Stretching":"اثبت في تمطيط لطيف 20–30 ثانية لكل منطقة. لا ارتداد. للفخذ والورك والسمانة والكتف.","Sleep 8–9 Hours":"التعافي والنمو يحصلان في النوم. 6 ساعات = نصف تمرين. غير قابل للتفاوض.","Easy Walk (Optional)":"مشي مريح 15–20 دقيقة. يوم راحة ولا تضف جريًا.","Solo Pivot Footwork Around Cone":"ضع مخروطًا كمدافع وتحرك حوله بخطوات جانبية قصيرة. افتح زاوية تمرير ثم عد لوضع الاستعداد.","Wall Lateral Step + Catch":"مرر الكرة للحائط بزاوية جانبية. تحرك بخطوة لمقابلة الارتداد واستقبل بكلتا اليدين.","Catch → Protect → Pivot Turn":"استقبل الكرة وثبّتها قرب الجذع. احمها بجسمك دون دفع ثم نفّذ دوران Pivot قصيرًا.","Reception Under Fatigue":"اركض 20م ثم اتجه للحائط واستقبل الكرة فورًا. يحاكي ظروف المباراة الحقيقية.","Shoot under Fatigue":"اركض 15م بسرعة مضبوطة ثم صوّب فورًا بقوة 75–80%. يحاكي إنهاء الهجمة بعد مجهود."};
+
+EXPLAIN["Ankle Circles + Ankle Rocks"]="حرّك الكاحل بدوائر بطيئة في الاتجاهين، ثم ادفع الركبة للأمام فوق أصابع القدم مع بقاء الكعب على الأرض. الحركة لطيفة وبدون ألم.";
+EXPLAIN["Light Calf Raise"]="ارفع الكعبين ببطء ثم انزل بتحكم. استخدم وزن الجسم فقط واجعل المدى مريحاً.";
+EXPLAIN["Band Lateral Walk"]="ضع رباطاً خفيفاً فوق الركبتين أو حول الكاحلين وخذ خطوات جانبية قصيرة مع ثبات الركبتين باتجاه أصابع القدمين.";
+EXPLAIN["Single-Leg Balance"]="قف قرب حائط على رجل واحدة مع ثني بسيط للركبة. ابدأ بثبات والعينان مفتوحتان.";
+EXPLAIN["Very Light Ankle Hops — pain-free only"]="قفزات صغيرة جداً وخفيفة في المكان، فقط إذا لم يوجد ألم أو تورم أو شعور بعدم الثبات. أوقفها فوراً عند أي أعراض؛ لا تنفذها لمجرد إكمال الجدول.";
 
 var selectedTrainingDay=(new Date()).getDay();
 
@@ -234,11 +241,31 @@ function renderTrain(){
   var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay()+di);
   var key=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
   var phase=receptionPhaseForDate(dt);
+  if(!DB.settings)DB.settings={};
+  var heavyClubLoad=!!DB.settings.heavyClubLoad;
+  var matchDates=["2026-12-19","2026-12-26","2027-01-02","2027-01-09","2027-01-16"];
+  var isMatchSaturday=(di===6&&matchDates.indexOf(key)>=0);
+
   document.getElementById("dayTitle").textContent=s.day+" — "+s.title;
   document.getElementById("dateSub").textContent=fmtDate(dt)+" · "+s.cal;
   box.innerHTML="";
   if(s.note){var nd=document.createElement("div");nd.className="note";nd.textContent=s.note;box.appendChild(nd);}
 
+  var priorityCard=document.createElement("div");priorityCard.className="card";
+  priorityCard.innerHTML="<h2>⚖️ ترتيب الأولويات وإدارة الحمل</h2>"+
+    "<div class='muted'>مع 4–6 حصص نادي أسبوعياً، لا تحاول إكمال كل التدريب الفردي مهما كان الحمل.</div>"+
+    "<div class='dev-card'><b>1 — الاستلام (الاثنين والسبت)</b><br><span class='muted'>هدفك الأول. في الأسبوع المزدحم اختصره إلى 10–15 دقيقة مركّزة.</span></div>"+
+    "<div class='dev-card'><b>2 — الخميس</b><br><span class='muted'>الثبات وحماية الكاحل. حافظ على جودة التمارين دون استعجال.</span></div>"+
+    "<div class='dev-card'><b>3 — الأحد والأربعاء</b><br><span class='muted'>القوة السفلية والعلوية إذا كنت متعافياً وقادراً على أداء التمارين بجودة.</span></div>"+
+    "<div class='dev-card'><b>4 — الثلاثاء</b><br><span class='muted'>السرعة والقفز أول حصة فردية تُلغى عندما يكون حمل النادي مرتفعاً.</span></div>"+
+    "<div class='dev-card'><b>الجمعة — راحة كاملة</b></div>"+
+    "<div class='settingrow'><span><b>تفعيل نسخة الحمل المرتفع</b><div class='muted'>تختصر حصتي الاستلام وتلغي السرعة والقفز الفردية.</div></span><input id='heavyClubLoad' type='checkbox'></div>"+
+    "<div class='soft-note'>لا تعوّض حصة أُلغيت ولا تضاعف التمرين في اليوم التالي. نسّق الحمل مع مدرب النادي، خصوصاً عند الجمع بين فئتي U18 وU20.</div>";
+  box.appendChild(priorityCard);
+  document.getElementById("heavyClubLoad").checked=heavyClubLoad;
+  document.getElementById("heavyClubLoad").onchange=function(){
+    DB.settings.heavyClubLoad=this.checked;saveDB();renderTrain();
+  };
 
   var matchCard=document.createElement("div");matchCard.className="card";
   matchCard.innerHTML="<h2>🏐 مباريات الأهلي · ديسمبر 2026 – يناير 2027</h2>"+
@@ -251,10 +278,26 @@ function renderTrain(){
   box.appendChild(matchCard);
 
   var groups=(s.am||[]).slice();
-  if(di===1){
+  if(isMatchSaturday){
+    groups=[];
+    var matchNotice=document.createElement("div");matchNotice.className="card";
+    matchNotice.innerHTML="<h2>🏐 يوم مباراة — لا توجد حصة فردية</h2><div class='soft-note'>ألغِ حصة السبت الفردية بالكامل. اتبع إحماء وتجهيز الفريق، ولا تضف تمارين استلام أو قفز أو جري بعد المباراة.</div>";
+    box.appendChild(matchNotice);
+  }else if(heavyClubLoad&&(di===1||di===6)){
+    groups=[{cat:"جلسة الاستلام المختصرة — 10 إلى 15 دقيقة فقط",ex:[
+      ["Wall Passing","2×10","—"],
+      [phase.drill,"2×8","—"],
+      ["Catch + Protect","2×6","—"]
+    ]}];
+  }else if(heavyClubLoad&&di===2){
+    groups=[];
+    var cancelCard=document.createElement("div");cancelCard.className="card";
+    cancelCard.innerHTML="<h2>⏸️ ألغِ الحصة الفردية اليوم</h2><div class='soft-note'>السرعة والقفز أقل أولوية من الاستلام والثبات والقوة. مع ارتفاع حمل النادي، اجعل الثلاثاء راحة من التدريب الفردي ولا تحاول تعويضه لاحقاً.</div>";
+    box.appendChild(cancelCard);
+  }else if(di===1){
     groups.splice(1,0,{cat:"الجزء الثاني: المرحلة الأسبوعية — "+phase.label,ex:[[phase.drill,"3×10","—"]]});
   }
-  if(di===6){
+  if(di===6&&!heavyClubLoad&&!isMatchSaturday){
     groups=groups.map(function(g){
       return {cat:g.cat,ex:g.ex.map(function(item){
         if(item[0]==="Wall Catch + Turn")return ["Wall Catch + Turn — "+phase.short,item[1],item[2]];
@@ -263,43 +306,57 @@ function renderTrain(){
     });
   }
 
-  if(di===1||di===6){
+  if((di===1||di===6)&&!isMatchSaturday){
     var phaseCard=document.createElement("div");phaseCard.className="card";
     phaseCard.innerHTML="<h2>🎯 تركيز الاستلام · "+phase.label+"</h2><div class='soft-note'>"+phase.detail+"</div><div class='cue'>أستلم وأنا جاهز — لا أنتظر الكرة بشكل سلبي</div>";
+    if(heavyClubLoad)phaseCard.innerHTML+="<div class='note'>نسخة الحمل المرتفع: حافظ على حصة الاستلام قصيرة (10–15 دقيقة) وجودتها عالية، ولا تضف حجماً بعد ذلك.</div>";
     box.appendChild(phaseCard);
   }
 
-  var total=0;groups.forEach(function(g){total+=g.ex.length;});
-  var arr=(DB.am[key]||[]).slice(0,total),idx=0;
-  var card=document.createElement("div");card.className="card";
-  card.innerHTML="<h2>🏐 "+esc(s.day)+" — "+esc(s.title)+"</h2><div class='muted'>ضع علامة عند إكمال التمرين · اضغط على اسم التمرين لقراءة الشرح · YouTube للمشاهدة</div>";
-  groups.forEach(function(grp){
-    var gh=document.createElement("div");gh.className="section-title";gh.textContent=grp.cat;card.appendChild(gh);
-    grp.ex.forEach(function(item){
-      var n=idx++,nm=item[0],st=[item[1],item[2]].filter(function(v){return v&&v!=="—";}).join(" · ");
-      var wrap=document.createElement("div");wrap.className="exbox";
-      var row=document.createElement("div");row.className="ex";
-      var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!arr[n];
-      cb.onchange=function(){arr[n]=cb.checked;DB.am[key]=arr;saveDB();row.classList.toggle("done",cb.checked);upd();};
-      if(cb.checked)row.classList.add("done");
-      var nameBtn=document.createElement("button");nameBtn.type="button";nameBtn.className="nm exname";nameBtn.textContent=nm;
-      var stEl=document.createElement("span");stEl.className="st";stEl.textContent=st;
-      row.appendChild(cb);row.appendChild(nameBtn);row.appendChild(stEl);wrap.appendChild(row);
-      var info=document.createElement("div");info.className="exinfo";
-      info.innerHTML="<b>📌 طريقة الأداء:</b> "+esc(EXPLAIN[nm]||"نفّذ الحركة بتحكم وتنفس طبيعي. توقف عند الألم.")+"<br><b>⚠️ تنبيه:</b> لا تصل للفشل العضلي، وعدّل الحمل حسب توجيه المدرب.";
-      var helpBtn=document.createElement("button");helpBtn.type="button";helpBtn.className="exhelp-btn";helpBtn.textContent="📖 اضغط لقراءة شرح التمرين";
-      function toggle(){var open=info.style.display!=="block";info.style.display=open?"block":"none";helpBtn.textContent=open?"✖ إخفاء الشرح":"📖 اضغط لقراءة شرح التمرين";}
-      helpBtn.onclick=toggle;nameBtn.onclick=toggle;
-      wrap.appendChild(helpBtn);wrap.appendChild(info);wrap.appendChild(vidRow(nm));
-      card.appendChild(wrap);
-    });
-  });
-  var bar=document.createElement("div");bar.className="pbar";var fill=document.createElement("div");bar.appendChild(fill);card.appendChild(bar);
-  var lbl=document.createElement("div");lbl.className="plabel";card.appendChild(lbl);
-  box.appendChild(card);
-  function upd(){var done=arr.filter(Boolean).length;fill.style.width=(total?done/total*100:0)+"%";lbl.textContent="أنجزت "+done+" من "+total+" تمرينًا";}upd();
+  if(di===0||di===3){
+    var strengthNote=document.createElement("div");strengthNote.className="soft-note";
+    strengthNote.textContent="حصة القوة (الأولوية 3): نفذها فقط إذا كنت متعافياً، وأوقفها أو خففها إذا أثّر حمل النادي على جودة الحركة.";
+    box.appendChild(strengthNote);
+  }
+  if(di===4){
+    var ankleNote=document.createElement("div");ankleNote.className="soft-note";
+    ankleNote.textContent="حصة الثبات والكاحل (الأولوية 2): نفّذها بتحكم. لا تتجاهل الألم أو التورم أو الإحساس بأن الكاحل يخونك.";
+    box.appendChild(ankleNote);
+  }
 
-  if(di===1||di===6){
+  if(groups.length){
+    var total=0;groups.forEach(function(g){total+=g.ex.length;});
+    var arr=(DB.am[key]||[]).slice(0,total),idx=0;
+    var card=document.createElement("div");card.className="card";
+    card.innerHTML="<h2>🏐 "+esc(s.day)+" — "+esc(s.title)+"</h2><div class='muted'>ضع علامة عند إكمال التمرين · اضغط على اسم التمرين لقراءة الشرح · YouTube للمشاهدة</div>";
+    groups.forEach(function(grp){
+      var gh=document.createElement("div");gh.className="section-title";gh.textContent=grp.cat;card.appendChild(gh);
+      grp.ex.forEach(function(item){
+        var n=idx++,nm=item[0],st=[item[1],item[2]].filter(function(v){return v&&v!=="—";}).join(" · ");
+        var wrap=document.createElement("div");wrap.className="exbox";
+        var row=document.createElement("div");row.className="ex";
+        var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!arr[n];
+        cb.onchange=function(){arr[n]=cb.checked;DB.am[key]=arr;saveDB();row.classList.toggle("done",cb.checked);upd();};
+        if(cb.checked)row.classList.add("done");
+        var nameBtn=document.createElement("button");nameBtn.type="button";nameBtn.className="nm exname";nameBtn.textContent=nm;
+        var stEl=document.createElement("span");stEl.className="st";stEl.textContent=st;
+        row.appendChild(cb);row.appendChild(nameBtn);row.appendChild(stEl);wrap.appendChild(row);
+        var info=document.createElement("div");info.className="exinfo";
+        info.innerHTML="<b>📌 طريقة الأداء:</b> "+esc(EXPLAIN[nm]||"نفّذ الحركة بتحكم وتنفس طبيعي. توقف عند الألم.")+"<br><b>⚠️ تنبيه:</b> لا تصل للفشل العضلي، وعدّل الحمل حسب توجيه المدرب.";
+        var helpBtn=document.createElement("button");helpBtn.type="button";helpBtn.className="exhelp-btn";helpBtn.textContent="📖 اضغط لقراءة شرح التمرين";
+        function toggle(){var open=info.style.display!=="block";info.style.display=open?"block":"none";helpBtn.textContent=open?"✖ إخفاء الشرح":"📖 اضغط لقراءة شرح التمرين";}
+        helpBtn.onclick=toggle;nameBtn.onclick=toggle;
+        wrap.appendChild(helpBtn);wrap.appendChild(info);wrap.appendChild(vidRow(nm));
+        card.appendChild(wrap);
+      });
+    });
+    var bar=document.createElement("div");bar.className="pbar";var fill=document.createElement("div");bar.appendChild(fill);card.appendChild(bar);
+    var lbl=document.createElement("div");lbl.className="plabel";card.appendChild(lbl);
+    box.appendChild(card);
+    function upd(){var done=arr.filter(Boolean).length;fill.style.width=(total?done/total*100:0)+"%";lbl.textContent="أنجزت "+done+" من "+total+" تمرينًا";}upd();
+  }
+
+  if((di===1||di===6)&&!isMatchSaturday){
     if(!DB.reception)DB.reception={};
     var rec=DB.reception[key]||{};
     var track=document.createElement("div");track.className="card";
