@@ -170,7 +170,7 @@ var SCHED=[
   {cat:"🦵 الثبات والوقاية",ex:[["Band Lateral Walk","2×12 خطوة","—"],["Single-Leg Balance","2×30 ثانية","—"],["Controlled Step-down","2×8 لكل رجل","—"],["Single-leg Calf Raise","2×12","—"],["Tibialis Raise","2×15","—"],["Side Plank","2×30 ثانية","—"]]}
 ]},
 {day:"الجمعة",title:"Full Rest — راحة كاملة",cal:"The Complete Pivot · استشفاء",note:"راحة كاملة من التدريب البدني. لا تعوّض أي حصة فائتة ولا تضف تمارين قوة أو سرعة أو قفز.",am:[]},
-{day:"السبت",title:"Pivot Movement + Rotational Strength — حركة الدائرة والقوة الدورانية",cal:"The Complete Pivot · حصة مهارات الدائرة الثانية",note:"إذا كانت هناك مباراة أو كان تدريب النادي شديداً، تُلغى الحصة الفردية ولا تضاعف الحمل.",am:[
+{day:"السبت",title:"Pivot Movement + Rotational Strength — حركة الدائرة والقوة الدورانية",cal:"The Complete Pivot · حصة مهارات الدائرة الثانية",note:"في أيام مباريات الأهلي (19 و26 ديسمبر، 2 و9 و16 يناير) تُلغى حصة السبت الفردية بالكامل. وإذا كان تدريب النادي شديداً، خفف الجلسة ولا تضاعف الحمل.",am:[
   {cat:"🏐 حركة الدائرة",ex:[["Pivot Footwork","4×30 ثانية","—"],["Lateral Movement Around Cones","3×20 ثانية","—"]]},
   {cat:"💥 القوة الدورانية",ex:[["Medicine Ball Rotational Throw","3×5 لكل جهة","—"],["Resistance Band Anti-Rotation","3×10 لكل جهة","—"]]},
   {cat:"🎯 الاستلام والإنهاء",ex:[["Wall Catch + Turn","3×8","—"],["Target Throwing","3×8","—"]]},
@@ -238,6 +238,17 @@ function renderTrain(){
   document.getElementById("dateSub").textContent=fmtDate(dt)+" · "+s.cal;
   box.innerHTML="";
   if(s.note){var nd=document.createElement("div");nd.className="note";nd.textContent=s.note;box.appendChild(nd);}
+
+
+  var matchCard=document.createElement("div");matchCard.className="card";
+  matchCard.innerHTML="<h2>🏐 مباريات الأهلي · ديسمبر 2026 – يناير 2027</h2>"+
+    "<div class='matchitem'><b>السبت 19 ديسمبر · 19:15</b><br>الأهلي × الاتحاد</div>"+
+    "<div class='matchitem'><b>السبت 26 ديسمبر · 19:30</b><br>الأهلي × باربار</div>"+
+    "<div class='matchitem'><b>السبت 2 يناير · 17:30</b><br>الأهلي × توبلي</div>"+
+    "<div class='matchitem'><b>السبت 9 يناير · 17:30</b><br>الأهلي × النجمة</div>"+
+    "<div class='matchitem'><b>السبت 16 يناير · 19:15</b><br>الأهلي × الشباب</div>"+
+    "<div class='soft-note'>في يوم المباراة: لا تنفذ الحصة الفردية، وركّز على الإحماء وتجهيز المباراة مع الفريق.</div>";
+  box.appendChild(matchCard);
 
   var groups=(s.am||[]).slice();
   if(di===1){
