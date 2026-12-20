@@ -148,34 +148,27 @@ function saveDB(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
 
 /* ===== SCHED ===== */
 var SCHED=[
-{day:"الأحد",title:"Lower Body Strength + Core — قوة الجزء السفلي والجذع",cal:"The Complete Pivot · اليوم الأول",note:"ركّز على جودة الحركة والتحكم. لا تستخدم أوزاناً قصوى، واطلب إشراف المدرب على تمارين القوة.",am:[
-  {cat:"🏋️ القوة الأساسية",ex:[["Front Squat","3×6","—"],["Romanian Deadlift","3×8","—"],["Bulgarian Split Squat","3×8 لكل رجل","—"],["Hip Thrust","3×8","—"]]},
-  {cat:"🧱 الجذع والثبات",ex:[["Copenhagen Plank","2×15–20 ثانية لكل جهة","—"],["Pallof Press","3×10 لكل جهة","—"],["Dead Bug","3×10","—"]]}
+{day:"الأحد",title:"Upper Body Push — الدفع",cal:"The Complete Pivot · صدر وكتف وترايسبس",note:"ديسمبر: تضخيم 15 تكراراً و3–5 مجموعات وراحة دقيقة حسب توجيه بيدرو. يناير: Bench Press هو التمرين الرئيسي 4–6 تكرارات مع تدرج المجموعات الأسبوعي. نسّق مع حمل المنتخب.",am:[
+{cat:"🏋️ تمارين الدفع — ديسمبر",ex:[["Bench Press","4×15","صدر"],["Dumbbell Shoulder Press","3×15","كتف"],["Incline Dumbbell Press","3×15","صدر علوي"],["Lateral Raise","3×15","كتف جانبي"],["Cable Triceps Pushdown","3×15","ترايسبس"]]}
 ]},
-{day:"الاثنين",title:"Ball Reception + Pivot Skills — الاستلام ومهارات الدائرة",cal:"The Complete Pivot · حصة الاستلام الأساسية",note:"الهدف: استقبال الكرة وأنت جاهز. الثبات النشط مطلوب عندما يكون موقعك ممتازاً؛ تحرّك خطوة قصيرة فقط عندما تتطلب التمريرة ذلك.",am:[
-  {cat:"الجزء الأول: أساسيات الاستلام",ex:[["Wall Passing","3×20","—"],["Low Reception","3×12","—"],["High Reception","3×10","—"]]},
-  {cat:"الجزء الثالث: ما بعد الاستلام",ex:[["Catch + Pivot Turn","3×8","—"],["Quick Release Throw","3×8","—"],["Tennis Reaction Catch","3×30 ثانية","—"]]}
+{day:"الاثنين",title:"Speed + Power — السرعة والانفجارية",cal:"The Complete Pivot · انطلاقات وقفز ورمي",note:"إضافات مقترحة وليست من تعليمات بيدرو الأساسية. نفّذها وأنت منتعش وبموافقة المدرب، وأوقفها إذا انخفضت السرعة أو ساء الهبوط.",am:[
+{cat:"⚡ السرعة القصيرة",ex:[["Sprint 10–20m","6 مرات · راحة 90–120 ثانية","تسارع"],["Vertical Jump","3×5","قفز عمودي"],["Box Jump","3×4","هبوط ثابت"],["Medicine Ball Chest Pass","3×5","رمي انفجاري"]]},
+{cat:"🧱 الجذع والثبات",ex:[["Pallof Press","3×12 لكل جهة","مقاومة الدوران"],["Plank","3×30–40 ثانية","ثبات الجذع"]]}
 ]},
-{day:"الثلاثاء",title:"Speed + Plyometrics — السرعة والقوة الانفجارية",cal:"The Complete Pivot · اليوم الثالث",note:"حافظ على جودة كل انطلاقة وقفزة. أوقف المجموعة إذا تدهورت تقنية الهبوط أو السرعة.",am:[
-  {cat:"🛡️ تفعيل وحماية الكاحل — 5 إلى 8 دقائق",ex:[["Ankle Circles + Ankle Rocks","30 ثانية لكل جهة + 2×10","—"],["Light Calf Raise","1×12","—"],["Band Lateral Walk","1×10 لكل جهة","—"],["Single-Leg Balance","2×15–20 ثانية لكل رجل","—"],["Very Light Ankle Hops — pain-free only","2×10","—"]]},
-  {cat:"⚡ السرعة القصيرة",ex:[["Sprint 10m","4 مرات","—"],["Sprint 20m","3 مرات","—"]]},
-  {cat:"🚀 القفز والقوة الانفجارية",ex:[["Box Jump","3×3","—"],["Broad Jump","3×3","—"],["Lateral Bounds","2×4 لكل جهة","—"]]},
-  {cat:"🏐 القوة الدورانية والتحكم بالهبوط",ex:[["Rotational Throw","3×5 لكل جهة","—"],["Scoop Toss","3×5","—"],["Landing Control","2×4","—"]]}
+{day:"الثلاثاء",title:"Lower Body Strength + Core — قوة الجزء السفلي والجذع",cal:"The Complete Pivot · سكوات / ديدليفت / جذع",note:"ديسمبر: تمارين الجزء السفلي وفق 15 تكراراً. يناير: اختر Back Squat أو Deadlift كتمرين رئيسي واحد حسب بيدرو، 4–6 تكرارات. لا تنفذ الاثنين كثقيلين في الحصة نفسها.",am:[
+{cat:"🏋️ القوة الأساسية — ديسمبر",ex:[["Leg Press","4×15","الساقان"],["Romanian Deadlift","3×15","العضلات الخلفية"],["Walking Lunges","3×12 لكل رجل","توازن وقوة"],["Leg Curl","3×15","أوتار الركبة"],["Calf Raise","3×15","السمانة"]]},
+{cat:"🧱 الجذع والثبات",ex:[["Pallof Press","3×12 لكل جهة","مقاومة الدوران"],["Plank","3×30–40 ثانية","ثبات الجذع"]]}
 ]},
-{day:"الأربعاء",title:"Upper Body + Contact Strength — قوة الجزء العلوي والاحتكاك",cal:"The Complete Pivot · اليوم الرابع",note:"نفّذ التمارين بتحكم، مع ترك تكرارات احتياطية وعدم الوصول للفشل العضلي.",am:[
-  {cat:"💪 القوة الأساسية",ex:[["Machine Chest Press","3×8","—"],["Chest Supported Row","3×8","—"],["Lat Pulldown","3×8","—"],["Half-Kneeling Landmine Press","3×8 لكل جهة","—"]]},
-  {cat:"🤝 الاحتكاك والقبضة وصحة الكتف",ex:[["Farmer's Carry","3×20 متر","—"],["Face Pull","2×15","—"],["Wrist / Grip Hold","3×20 ثانية","—"],["Medicine Ball Chest Pass","3×5","—"]]}
+{day:"الأربعاء",title:"Upper Body Pull — السحب",cal:"The Complete Pivot · الظهر والعقلة",note:"ديسمبر: تضخيم 15 تكراراً و3–5 مجموعات وراحة دقيقة. يناير: Chin-ups أو Pull-ups هو التمرين الرئيسي 4–6 تكرارات حسب تدرج بيدرو. لا تضف وزناً للعقلة دون إتقان وموافقة المدرب.",am:[
+{cat:"🧲 تمارين السحب — ديسمبر",ex:[["Lat Pulldown","4×15","الظهر"],["Seated Cable Row","4×15","منتصف الظهر"],["Face Pull","3×15","كتف خلفي"],["Dumbbell Biceps Curl","3×15","بايسبس"]]}
 ]},
-{day:"الخميس",title:"Conditioning + Agility + Stability — التحمل والرشاقة والثبات",cal:"The Complete Pivot · اليوم الخامس",note:"الهدف جودة الحركة والثبات، وليس الوصول إلى الإنهاك. عدّل الجهد إذا كان تدريب النادي مرهقاً.",am:[
-  {cat:"⚡ الرشاقة والتحمل",ex:[["5-10-5 Agility","3 محاولات","—"],["Shuttle Run","2×5 جولات × 15 ثانية","—"]]},
-  {cat:"🦵 الثبات والوقاية",ex:[["Band Lateral Walk","2×12 خطوة","—"],["Single-Leg Balance","2×30 ثانية","—"],["Controlled Step-down","2×8 لكل رجل","—"],["Single-leg Calf Raise","2×12","—"],["Tibialis Raise","2×15","—"],["Side Plank","2×30 ثانية","—"]]}
+{day:"الخميس",title:"Conditioning + Mobility — التحمل والحركة",cal:"The Complete Pivot · تحمل خفيف واستشفاء",note:"اختر الجري الهادئ أو الفترات، وليس الاثنين معاً. إذا كان تدريب المنتخب يتضمن جرياً عالياً، اختصر هذه الحصة أو احذفها.",am:[
+{cat:"❤️ التحمل — اختر خياراً واحداً",ex:[["Easy Run","25–30 دقيقة سهلة","جري مريح"],["Intervals","يناير: 8–12×(30 ثانية سريع / 30 ثانية خفيف) حسب الأسبوع","بديل للجري السهل"]]},
+{cat:"🧘 الحركة",ex:[["Hip & Ankle Mobility","8–10 دقائق","حركة الورك والكاحل"],["Band Shoulder Mobility","2×12 خفيف","تنشيط الكتف"]]}
 ]},
 {day:"الجمعة",title:"Full Rest — راحة كاملة",cal:"The Complete Pivot · استشفاء",note:"راحة كاملة من التدريب البدني. لا تعوّض أي حصة فائتة ولا تضف تمارين قوة أو سرعة أو قفز.",am:[]},
-{day:"السبت",title:"Pivot Movement + Rotational Strength — حركة الدائرة والقوة الدورانية",cal:"The Complete Pivot · حصة مهارات الدائرة الثانية",note:"في أيام مباريات الأهلي (19 و26 ديسمبر، 2 و9 و16 يناير) تُلغى حصة السبت الفردية بالكامل. وإذا كان تدريب النادي شديداً، خفف الجلسة ولا تضاعف الحمل.",am:[
-  {cat:"🏐 حركة الدائرة",ex:[["Pivot Footwork","4×30 ثانية","—"],["Lateral Movement Around Cones","3×20 ثانية","—"]]},
-  {cat:"💥 القوة الدورانية",ex:[["Medicine Ball Rotational Throw","3×5 لكل جهة","—"],["Resistance Band Anti-Rotation","3×10 لكل جهة","—"]]},
-  {cat:"🎯 الاستلام والإنهاء",ex:[["Wall Catch + Turn","3×8","—"],["Target Throwing","3×8","—"]]},
-  {cat:"♻️ الاستشفاء والحركة",ex:[["Easy Cycle / Jog","10–15 دقيقة","—"],["Mobility","10 دقائق","—"]]}
+{day:"السبت",title:"Mobility + Recovery — حركة واستشفاء",cal:"The Complete Pivot · حركة خفيفة",note:"جلسة خفيفة اختيارية. إذا كان لديك مباراة أو تدريب فريق قوي، ألغِ الحصة الفردية بالكامل.",am:[
+{cat:"♻️ حركة واستشفاء",ex:[["Easy Walk","10–15 دقيقة","مشي مريح"],["Dynamic Mobility","8–10 دقائق","حركة المفاصل"],["Band Pull-Apart","2×12 خفيف","تنشيط أعلى الظهر"]]}
 ]}
 ];
 
@@ -278,6 +271,24 @@ function renderTrain(){
   box.appendChild(matchCard);
 
   var groups=(s.am||[]).slice();
+  var planDate=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());
+  var janStart=new Date(2027,0,3), febStart=new Date(2027,1,7), planEnd=new Date(2027,1,15);
+  var isJanuaryStrength=planDate>=janStart&&planDate<febStart;
+  var isFebruaryPower=planDate>=febStart&&planDate<=planEnd;
+  if(isJanuaryStrength){
+    if(di===0)groups=[{cat:"🏋️ Maximum Strength — Bench Press",ex:[["Bench Press","4–6 تكرارات · 3 ثم 4 ثم 5 مجموعات حسب الأسبوع","راحة 3 دقائق على الأقل؛ اترك تكراراً واحداً احتياطياً."]]}];
+    else if(di===2)groups=[{cat:"🏋️ Maximum Strength — اختر تمريناً واحداً",ex:[["Back Squat أو Deadlift","4–6 تكرارات · 3 ثم 4 ثم 5 مجموعات حسب الأسبوع","اختر واحداً فقط حسب بيدرو، راحة 3 دقائق على الأقل."]]}];
+    else if(di===3)groups=[{cat:"🧲 Maximum Strength — Chin-ups / Pull-ups",ex:[["Chin-ups أو Pull-ups","4–6 تكرارات · 3 ثم 4 ثم 5 مجموعات حسب الأسبوع","راحة 3 دقائق على الأقل؛ لا تضف وزناً دون موافقة المدرب."]]}];
+    else if(di===1)groups=[{cat:"⚡ Speed — جودة الحركة",ex:[["Sprint 10–20m","6 مرات · راحة 90–120 ثانية","أوقف التمرين إذا انخفضت السرعة."],["Box Jump","4×4","قفزات قليلة بجودة عالية."],["Medicine Ball Chest Pass","3×5","رمي سريع مع تحكم."]]}];
+    else if(di===4)groups=[{cat:"❤️ Conditioning — حسب حمل الفريق",ex:[["Intervals","حسب الأسبوع: 8 ثم 10 ثم 12 × (30/30)","خفف أو ألغِ إذا كان تدريب المنتخب شديداً."]]}];
+  }
+  if(isFebruaryPower){
+    if(di===0)groups=[{cat:"🚀 Upper Body Power",ex:[["Bench Press","4×3 · حمل يحدده المدرب","سرعة في الدفع مع تحكم؛ لا تختبر الحد الأقصى."],["Medicine Ball Chest Pass","4×5","رميات انفجارية."],["Pull-ups","3×4","تقنية نظيفة."]]}];
+    else if(di===1)groups=[{cat:"⚡ Speed + Change of Direction",ex:[["Sprint 10–20m","8 مرات","راحة كافية وجودة عالية."],["5–10–5 Agility Drill","4 مرات","تغيير اتجاه وتحكم."],["Lateral Bounds","3×5 لكل جهة","هبوط ثابت."]]}];
+    else if(di===2)groups=[{cat:"🚀 Lower Body Power",ex:[["Back Squat","4×3 · حمل يحدده المدرب","حركة سريعة بتقنية سليمة."],["Light Jump Squat","3×4","فقط بموافقة المدرب."],["Nordic Curl","2×5","بمساعدة وتدرج مناسب."]]}];
+    else if(di===3)groups=[{cat:"🧲 Pull Power",ex:[["Pull-ups","3×4","وزن الجسم أو مساعدة."],["Row","3×5","تحكم كامل."],["Core","3×10","ثبات الجذع."]]}];
+    else if(di===4)groups=[{cat:"❤️ Short Conditioning",ex:[["Intervals","8×(20 ثانية سريع / 40 ثانية خفيف)","اختياري حسب حمل المنتخب."]]}];
+  }
   if(isMatchSaturday){
     groups=[];
     var matchNotice=document.createElement("div");matchNotice.className="card";
@@ -294,8 +305,6 @@ function renderTrain(){
     var cancelCard=document.createElement("div");cancelCard.className="card";
     cancelCard.innerHTML="<h2>⏸️ ألغِ الحصة الفردية اليوم</h2><div class='soft-note'>السرعة والقفز أقل أولوية من الاستلام والثبات والقوة. مع ارتفاع حمل النادي، اجعل الثلاثاء راحة من التدريب الفردي ولا تحاول تعويضه لاحقاً.</div>";
     box.appendChild(cancelCard);
-  }else if(di===1){
-    groups.splice(1,0,{cat:"الجزء الثاني: المرحلة الأسبوعية — "+phase.label,ex:[[phase.drill,"3×10","—"]]});
   }
   if(di===6&&!heavyClubLoad&&!isMatchSaturday){
     groups=groups.map(function(g){
@@ -306,7 +315,7 @@ function renderTrain(){
     });
   }
 
-  if((di===1||di===6)&&!isMatchSaturday){
+  if(false&&(di===1||di===6)&&!isMatchSaturday){
     var phaseCard=document.createElement("div");phaseCard.className="card";
     phaseCard.innerHTML="<h2>🎯 تركيز الاستلام · "+phase.label+"</h2><div class='soft-note'>"+phase.detail+"</div><div class='cue'>أستلم وأنا جاهز — لا أنتظر الكرة بشكل سلبي</div>";
     if(heavyClubLoad)phaseCard.innerHTML+="<div class='note'>نسخة الحمل المرتفع: حافظ على حصة الاستلام قصيرة (10–15 دقيقة) وجودتها عالية، ولا تضف حجماً بعد ذلك.</div>";
@@ -320,7 +329,7 @@ function renderTrain(){
   }
   if(di===4){
     var ankleNote=document.createElement("div");ankleNote.className="soft-note";
-    ankleNote.textContent="حصة الثبات والكاحل (الأولوية 2): نفّذها بتحكم. لا تتجاهل الألم أو التورم أو الإحساس بأن الكاحل يخونك.";
+    ankleNote.textContent="حصة التحمل اختيارية وتُخفف أو تُلغى إذا كان حمل الجري في تدريب المنتخب مرتفعاً.";
     box.appendChild(ankleNote);
   }
 
@@ -356,7 +365,7 @@ function renderTrain(){
     function upd(){var done=arr.filter(Boolean).length;fill.style.width=(total?done/total*100:0)+"%";lbl.textContent="أنجزت "+done+" من "+total+" تمرينًا";}upd();
   }
 
-  if((di===1||di===6)&&!isMatchSaturday){
+  if(false&&(di===1||di===6)&&!isMatchSaturday){
     if(!DB.reception)DB.reception={};
     var rec=DB.reception[key]||{};
     var track=document.createElement("div");track.className="card";
