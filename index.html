@@ -246,13 +246,13 @@ function renderTrain(){
 
   var priorityCard=document.createElement("div");priorityCard.className="card";
   priorityCard.innerHTML="<h2>⚖️ ترتيب الأولويات وإدارة الحمل</h2>"+
-    "<div class='muted'>مع 4–6 حصص نادي أسبوعياً، لا تحاول إكمال كل التدريب الفردي مهما كان الحمل.</div>"+
-    "<div class='dev-card'><b>1 — الاستلام (الاثنين والسبت)</b><br><span class='muted'>هدفك الأول. في الأسبوع المزدحم اختصره إلى 10–15 دقيقة مركّزة.</span></div>"+
-    "<div class='dev-card'><b>2 — الخميس</b><br><span class='muted'>الثبات وحماية الكاحل. حافظ على جودة التمارين دون استعجال.</span></div>"+
-    "<div class='dev-card'><b>3 — الأحد والأربعاء</b><br><span class='muted'>القوة السفلية والعلوية إذا كنت متعافياً وقادراً على أداء التمارين بجودة.</span></div>"+
-    "<div class='dev-card'><b>4 — الثلاثاء</b><br><span class='muted'>السرعة والقفز أول حصة فردية تُلغى عندما يكون حمل النادي مرتفعاً.</span></div>"+
+    "<div class='muted'>تدريب المنتخب والنادي له الأولوية. لا تحاول إكمال كل الحصص الفردية إذا كان حمل الفريق مرتفعاً.</div>"+
+    "<div class='dev-card'><b>1 — القوة الرئيسية (الأحد والثلاثاء والأربعاء)</b><br><span class='muted'>نفّذ تمارين الجيم فقط عندما تكون متعافياً وبجودة حركة جيدة.</span></div>"+
+    "<div class='dev-card'><b>2 — السرعة والقفز (الاثنين)</b><br><span class='muted'>نفّذها وأنت منتعش، وألغها عند ارتفاع حمل النادي.</span></div>"+
+    "<div class='dev-card'><b>3 — التحمل (الخميس)</b><br><span class='muted'>خفف الجري أو احذفه إذا كان تدريب الفريق يتضمن جرياً عالياً.</span></div>"+
+    "<div class='dev-card'><b>4 — الاستشفاء (الجمعة والسبت)</b><br><span class='muted'>الجمعة راحة كاملة والسبت حركة خفيفة أو راحة.</span></div>"+
     "<div class='dev-card'><b>الجمعة — راحة كاملة</b></div>"+
-    "<div class='settingrow'><span><b>تفعيل نسخة الحمل المرتفع</b><div class='muted'>تختصر حصتي الاستلام وتلغي السرعة والقفز الفردية.</div></span><input id='heavyClubLoad' type='checkbox'></div>"+
+    "<div class='settingrow'><span><b>تفعيل نسخة الحمل المرتفع</b><div class='muted'>تخفف حصة السرعة والقفز، وتُلغى الحصص الفردية عند الإرهاق.</div></span><input id='heavyClubLoad' type='checkbox'></div>"+
     "<div class='soft-note'>لا تعوّض حصة أُلغيت ولا تضاعف التمرين في اليوم التالي. نسّق الحمل مع مدرب النادي، خصوصاً عند الجمع بين فئتي U18 وU20.</div>";
   box.appendChild(priorityCard);
   document.getElementById("heavyClubLoad").checked=heavyClubLoad;
