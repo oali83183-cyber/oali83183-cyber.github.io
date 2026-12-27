@@ -49,6 +49,7 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,Tahoma
 .weekly-grid textarea{min-height:64px;resize:vertical;}
 .weekly-wide{grid-column:1/-1;}
 .weekly-status{font-size:11px;color:var(--ok);margin-top:7px;text-align:center;font-weight:800;}
+.lift-log{background:#17171b;border:1px solid var(--line);border-radius:10px;padding:9px;margin:7px 0}.lift-log-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.lift-log label{display:block;color:var(--sub);font-size:10px;font-weight:800;margin-bottom:4px}.lift-log input{width:100%;min-width:0;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:8px;font:inherit}.lift-log button{margin-top:8px;width:100%;border:0;border-radius:8px;padding:9px;background:var(--ok);color:#06210f;font:800 12px system-ui;cursor:pointer}.lift-log-status{font-size:11px;color:var(--ok);margin-top:6px}
 .train-day-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 5px;scrollbar-width:thin;margin-bottom:6px;}
 .train-day-btn{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:10px;padding:9px 12px;font:800 12px system-ui,Tahoma,sans-serif;cursor:pointer;}
 .train-day-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
@@ -418,6 +419,20 @@ function renderTrain(){
         function toggle(){var open=info.style.display!=="block";info.style.display=open?"block":"none";helpBtn.textContent=open?"✖ إخفاء الشرح":"📖 اضغط لقراءة شرح التمرين";}
         helpBtn.onclick=toggle;nameBtn.onclick=toggle;
         wrap.appendChild(helpBtn);wrap.appendChild(info);wrap.appendChild(vidRow(nm));
+        if(!DB.liftLogs)DB.liftLogs={};
+        var logKey=key+"|"+nm, savedLog=DB.liftLogs[logKey]||{};
+        var log=document.createElement("div");log.className="lift-log";
+        log.innerHTML="<div class='muted' style='margin-bottom:7px'>📝 سجّل أداءك الفعلي لهذا التمرين</div><div class='lift-log-grid'><div><label>الوزن (كجم)</label><input type='number' min='0' step='0.5' class='ll-weight' placeholder='مثلاً 40'></div><div><label>المجموعات</label><input type='number' min='1' step='1' class='ll-sets' placeholder='مثلاً 3'></div><div><label>التكرارات / مجموعة</label><input type='number' min='1' step='1' class='ll-reps' placeholder='مثلاً 10'></div></div><button type='button'>حفظ سجل التمرين</button><div class='lift-log-status'></div>";
+        var lw=log.querySelector(".ll-weight"),ls=log.querySelector(".ll-sets"),lr=log.querySelector(".ll-reps"),lsStatus=log.querySelector(".lift-log-status");
+        lw.value=savedLog.weight||"";ls.value=savedLog.sets||"";lr.value=savedLog.reps||"";
+        if(savedLog.savedAt)lsStatus.textContent="آخر تسجيل محفوظ: "+savedLog.savedAt;
+        log.querySelector("button").onclick=function(){
+          var weight=lw.value.trim(),sets=ls.value.trim(),reps=lr.value.trim();
+          if(!sets||!reps||!weight){lsStatus.textContent="أدخل الوزن والمجموعات والتكرارات.";return;}
+          DB.liftLogs[logKey]={weight:weight,sets:sets,reps:reps,savedAt:new Date().toLocaleString("ar-BH")};
+          saveDB();lsStatus.textContent="✅ تم حفظ: "+sets+" مجموعات × "+reps+" تكرارات · "+weight+" كجم";
+        };
+        wrap.appendChild(log);
         card.appendChild(wrap);
       });
     });
