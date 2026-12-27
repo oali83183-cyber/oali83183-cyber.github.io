@@ -123,10 +123,12 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,Tahoma
 <div class="tabs" aria-label="أقسام البرنامج">
   <button class="tab active" id="tabTrain" onclick="showTab('train')">🏐 The Complete Pivot — التمارين</button>
   <button class="tab" id="tabFood" onclick="showTab('food')">🍽️ التغذية</button>
+  <button class="tab" id="tabProgress" onclick="showTab('progress')">📈 التطور</button>
 </div>
 <div id="trainDayNav" class="train-day-nav"></div>
 <div id="trainBox"></div>
 <div id="foodBox" style="display:none;"></div>
+<div id="progressBox" style="display:none;"></div>
 <div id="precampBox" style="display:none;"></div>
 <div id="reportBox" style="display:none;"></div>
 <div id="scheduleBox" style="display:none;"></div>
@@ -259,7 +261,7 @@ function vidRow(name){
 }
 
 function showTab(t){
-  ["train","food","precamp","report","schedule","library"].forEach(function(x){
+  ["train","food","progress","precamp","report","schedule","library"].forEach(function(x){
     var cap=x.charAt(0).toUpperCase()+x.slice(1);
     var btn=document.getElementById("tab"+cap),box=document.getElementById(x+"Box");
     if(btn)btn.classList.toggle("active",x===t);
@@ -267,6 +269,7 @@ function showTab(t){
   });
   var nav=document.getElementById("trainDayNav");
   if(nav)nav.style.display=t==="train"?"flex":"none";
+  if(t==="progress")renderProgress();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -421,16 +424,34 @@ function renderTrain(){
         wrap.appendChild(helpBtn);wrap.appendChild(info);wrap.appendChild(vidRow(nm));
         if(!DB.liftLogs)DB.liftLogs={};
         var logKey=key+"|"+nm, savedLog=DB.liftLogs[logKey]||{};
+        var defaultSets=3, planned=String(item[1]||"").match(/(\d+)\s*[×x]/i);
+        if(planned)defaultSets=Math.max(1,Math.min(12,parseInt(planned[1],10)));
         var log=document.createElement("div");log.className="lift-log";
-        log.innerHTML="<div class='muted' style='margin-bottom:7px'>📝 سجّل أداءك الفعلي لهذا التمرين</div><div class='lift-log-grid'><div><label>الوزن (كجم)</label><input type='number' min='0' step='0.5' class='ll-weight' placeholder='مثلاً 40'></div><div><label>المجموعات</label><input type='number' min='1' step='1' class='ll-sets' placeholder='مثلاً 3'></div><div><label>التكرارات / مجموعة</label><input type='number' min='1' step='1' class='ll-reps' placeholder='مثلاً 10'></div></div><button type='button'>حفظ سجل التمرين</button><div class='lift-log-status'></div>";
-        var lw=log.querySelector(".ll-weight"),ls=log.querySelector(".ll-sets"),lr=log.querySelector(".ll-reps"),lsStatus=log.querySelector(".lift-log-status");
-        lw.value=savedLog.weight||"";ls.value=savedLog.sets||"";lr.value=savedLog.reps||"";
+        log.innerHTML="<div class='muted' style='margin-bottom:7px'>📝 سجّل كل جولة بشكل مستقل</div><div><label>عدد الجولات</label><input type='number' min='1' max='12' step='1' class='ll-count' style='width:100%' placeholder='مثلاً 4'></div><div class='ll-rows'></div><button type='button'>حفظ سجل التمرين</button><div class='lift-log-status'></div>";
+        var countInput=log.querySelector(".ll-count"), rowsBox=log.querySelector(".ll-rows"), lsStatus=log.querySelector(".lift-log-status");
+        var savedSets=Array.isArray(savedLog.sets)?savedLog.sets:[];
+        countInput.value=savedSets.length||defaultSets;
+        function drawSetRows(){
+          var count=Math.max(1,Math.min(12,parseInt(countInput.value,10)||defaultSets));
+          var current=Array.from(rowsBox.querySelectorAll(".ll-set")).map(function(r){return {reps:r.querySelector(".ll-reps").value,weight:r.querySelector(".ll-weight").value};});
+          rowsBox.innerHTML="";
+          for(var si=0;si<count;si++){
+            var prior=current[si]||savedSets[si]||{};
+            var sr=document.createElement("div");sr.className="ll-set lift-log-grid";sr.style.marginTop="7px";
+            sr.innerHTML="<div><label>الجولة "+(si+1)+" · التكرارات</label><input type='number' min='0' step='1' class='ll-reps' placeholder='مثلاً 10'></div><div><label>الوزن (كجم)</label><input type='number' min='0' step='0.5' class='ll-weight' placeholder='مثلاً 40'></div><div><label>ملاحظة</label><input type='text' class='ll-note' placeholder='اختياري'></div>";
+            sr.querySelector(".ll-reps").value=prior.reps||"";
+            sr.querySelector(".ll-weight").value=prior.weight||"";
+            sr.querySelector(".ll-note").value=prior.note||"";
+            rowsBox.appendChild(sr);
+          }
+        }
+        countInput.onchange=drawSetRows;drawSetRows();
         if(savedLog.savedAt)lsStatus.textContent="آخر تسجيل محفوظ: "+savedLog.savedAt;
         log.querySelector("button").onclick=function(){
-          var weight=lw.value.trim(),sets=ls.value.trim(),reps=lr.value.trim();
-          if(!sets||!reps||!weight){lsStatus.textContent="أدخل الوزن والمجموعات والتكرارات.";return;}
-          DB.liftLogs[logKey]={weight:weight,sets:sets,reps:reps,savedAt:new Date().toLocaleString("ar-BH")};
-          saveDB();lsStatus.textContent="✅ تم حفظ: "+sets+" مجموعات × "+reps+" تكرارات · "+weight+" كجم";
+          var setRows=Array.from(rowsBox.querySelectorAll(".ll-set")).map(function(r){return {reps:r.querySelector(".ll-reps").value.trim(),weight:r.querySelector(".ll-weight").value.trim(),note:r.querySelector(".ll-note").value.trim()};});
+          if(setRows.some(function(x){return !x.reps||!x.weight;})){lsStatus.textContent="أدخل التكرارات والوزن لكل جولة.";return;}
+          DB.liftLogs[logKey]={date:key,day:s.day,exercise:nm,sets:setRows,savedAt:new Date().toLocaleString("ar-BH")};
+          saveDB();lsStatus.textContent="✅ تم حفظ "+setRows.length+" جولات لهذا التمرين.";
         };
         wrap.appendChild(log);
         card.appendChild(wrap);
@@ -619,6 +640,21 @@ function renderSchedule(){
   box.appendChild(pri);
 }
 
+function renderProgress(){
+  var box=document.getElementById("progressBox");if(!box)return;box.innerHTML="";
+  var card=document.createElement("div");card.className="card";
+  card.innerHTML="<h2>📈 سجل التطور في الجيم</h2><div class='soft-note'>كل تمرين محفوظ يظهر هنا مع عدد الجولات والتكرارات والوزن في كل جولة. سجّل أداءك بعد كل حصة لمقارنة تطورك.</div>";
+  var entries=Object.keys(DB.liftLogs||{}).map(function(k){return DB.liftLogs[k];}).filter(function(x){return x&&x.exercise&&Array.isArray(x.sets);}).sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""));});
+  if(!entries.length){card.innerHTML+="<div class='dev-card'>لا توجد سجلات بعد. افتح التمارين، وأدخل بيانات كل جولة ثم اضغط حفظ.</div>";}
+  entries.forEach(function(e){
+    var d=document.createElement("div");d.className="dev-card";
+    var rows=(e.sets||[]).map(function(s,i){return "<div style='padding:5px 0;border-bottom:1px solid var(--line)'>الجولة "+(i+1)+": <b>"+esc(s.reps)+" تكرار</b> · <b>"+esc(s.weight)+" كجم</b>"+(s.note?" · "+esc(s.note):"")+"</div>";}).join("");
+    d.innerHTML="<h3>"+esc(e.exercise)+"</h3><div class='muted'>"+esc(e.date||"")+" · "+esc(e.day||"")+"</div>"+rows;
+    card.appendChild(d);
+  });
+  box.appendChild(card);
+}
+
 function renderLibrary(){
   var box=document.getElementById("libraryBox");if(!box)return;box.innerHTML="";
   box.innerHTML="<div class='card plan-intro'><h2>📚 مكتبة Pivot</h2><div class='cue'>LEARN → OBSERVE → APPLY</div><div class='muted'>فكرة واحدة أسبوعياً. لاعب واحد تراقبه: Magnus Saugstrup.</div></div>"+
@@ -661,6 +697,7 @@ function renderLibrary(){
 
 /* Init */
 renderTrain();
+renderProgress();
 renderFood();
 renderPrecamp();
 renderReport();
